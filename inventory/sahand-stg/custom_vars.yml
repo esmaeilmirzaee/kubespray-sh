@@ -26,7 +26,7 @@ nodelocaldns_second_health_port: 9256
 nodelocaldns_bind_metrics_host_ip: false
 nodelocaldns_secondary_skew_seconds: 5
 enable_coredns_k8s_external: false
-coredns_k8s_external_zone: sahand-stg_external.internal
+coredns_k8s_external_zone: sahand-stg-external.internal
 enable_coredns_k8s_endpoint_pod_names: false
 
 cluster_name: sahand-stg.internal
