@@ -1,6 +1,7 @@
 all:
   vars:
     ansible_ssh_common_args: '-o StrictHostKeyChecking=accept-new -o UserKnownHostFile=/dev/null'
+    ansible_python_interpreter: "/usr/bin/env python"
 
   hosts:
     sahand-stg-cp1:

@@ -1,0 +1,1 @@
+ansible -i inventory/mycluster/hosts2.yml -m ping etcd -e ansible_user=fedora
