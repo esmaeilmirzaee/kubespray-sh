@@ -1,8 +1,8 @@
 kube_version: 1.33.7
 
 # Proxy (uncomment & adjust only if needed)
-# http_proxy: "http://192.168.116.73:3456"
-# https_proxy: "http://192.168.116.73:3456"
+http_proxy: "http://192.168.116.21:2780"
+https_proxy: "http://192.168.116.21:2780"
 no_proxy: "localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,::1,github.com,githubusercontent.com,.githubusercontent.com"
 
 kube_network_plugin: cni

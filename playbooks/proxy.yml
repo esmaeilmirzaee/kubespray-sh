@@ -1,0 +1,44 @@
+- name: Configure system proxy
+  hosts: all
+  become: yes
+  vars:
+    proxy_http:  "http://192.168.116.21:2780"
+    proxy_https: "http://192.168.116.21:2780"
+    proxy_no:    "localhost,127.0.0.1,::1,.example.com,10.0.0.0/8"
+
+  tasks:
+    - name: Set HTTP proxy
+      lineinfile:
+        path: /etc/environment
+        regexp: '^http_proxy='
+        line: "http_proxy={{ proxy_http }}"
+
+    - name: Set HTTPS proxy
+      lineinfile:
+        path: /etc/environment
+        regexp: '^https_proxy='
+        line: "https_proxy={{ proxy_https }}"
+
+    - name: Set NO proxy
+      lineinfile:
+        path: /etc/environment
+        regexp: '^no_proxy='
+        line: "no_proxy={{ proxy_no }}"
+
+    - name: Set uppercase variants
+      lineinfile:
+        path: /etc/environment
+        regexp: '^HTTP_PROXY='
+        line: "HTTP_PROXY={{ proxy_http }}"
+
+    - name: Set uppercase HTTPS
+      lineinfile:
+        path: /etc/environment
+        regexp: '^HTTPS_PROXY='
+        line: "HTTPS_PROXY={{ proxy_https }}"
+
+    - name: Set uppercase NO_PROXY
+      lineinfile:
+        path: /etc/environment
+        regexp: '^NO_PROXY='
+        line: "NO_PROXY={{ proxy_no }}"
