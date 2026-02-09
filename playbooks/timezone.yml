@@ -1,0 +1,6 @@
+- name: Configure timezone
+  hosts: all
+  tasks:
+    - name: Set timezone
+      community.general.timezone:
+        name: Asia/Tehran

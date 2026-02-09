@@ -1,0 +1,35 @@
+- name: Remove proxy
+  hosts: all
+  become: yes
+  tasks:
+  - name: Find proxy
+    ansible.builtin.find:
+      paths: /etc/apt/apt.conf.d/
+      patterns: "*"
+      contains: 'Acquire::http[s]?::Proxy\s+"http://192\.168\.116\.73:3456"'
+      use_regex: true
+    register: found_files
+
+  # - name: Remove old proxy configuration from APT
+  #   ansible.builtin.replace:
+  #     path: /etc/apt/apt.conf.d/{{ item }}
+  #     regexp: '^\s*Acquire::http?::Proxy\s+"http://192\.168\.116\.73:3456"\s*;\s*$'
+  #     replace: ''
+  #   loop:
+  #     found_files
+  #   register: result
+  #   failed_when: false
+  #   changed_when: false
+
+  - name: Remove files containing proxy
+    ansible.builtin.file:
+      path: "{{ item.path }}"
+      state: absent
+    loop: "{{ found_files.files }}"
+    when: found_files.matched > 0
+    register: removal
+
+  - name: Update apt cache if proxy was removed
+    ansible.builtin.apt:
+      update_cache: yes
+    when: removal.changed
