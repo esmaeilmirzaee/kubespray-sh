@@ -1,0 +1,15 @@
+- name: Add SSH key to servers
+  hosts: all
+  tasks:
+    - name: add my key
+      ansible.posix.authorized_key:
+        user: ashpaz
+        state: present
+        key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+      tags: add
+    - name: update keys inside root
+      ansible.builtin.file:
+        src: '/home/ashpaz/.ssh/authorized_key'
+        dest: '/home/ashpaz/.ssh/authorized_key'
+        state: hard
+      tags: copy
