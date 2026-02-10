@@ -1,0 +1,99 @@
+all:
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=accept-new'
+
+  hosts:
+    shiraz-infra-k8s-cp1-138240:
+      ip: 192.168.138.240
+      ansible_host: 192.168.138.240
+      access_ip: 192.168.138.240
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+      etcd_member_name: etcd1
+
+    shiraz-infra-k8s-cp2-138241:
+      ip: 192.168.138.241
+      ansible_host: 192.168.138.241
+      access_ip: 192.168.138.241
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+      etcd_member_name: etcd2
+
+    shiraz-infra-k8s-cp3-138242:
+      ip: 192.168.138.242
+      ansible_host: 192.168.138.242
+      access_ip: 192.168.138.242
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+      etcd_member_name: etcd3
+      
+    shiraz-infra-k8s-wn1-138243:
+      ip: 192.168.138.243
+      ansible_host: 192.168.138.243
+      access_ip: 192.168.138.243
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+    
+    shiraz-infra-k8s-wn2-138244:
+      ip: 192.168.138.244
+      ansible_host: 192.168.138.244
+      access_ip: 192.168.138.244
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+
+    shiraz-infra-k8s-wn3-138245:
+      ip: 192.168.138.245
+      ansible_host: 192.168.138.245
+      access_ip: 192.168.138.245
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: ashpaz
+
+  children:
+    kube_control_plane:
+      hosts:
+        shiraz-infra-k8s-cp1-138240:
+        shiraz-infra-k8s-cp2-138241:
+        shiraz-infra-k8s-cp3-138242:
+
+    kube_node:
+      hosts:
+        shiraz-infra-k8s-wn1-138243:
+        shiraz-infra-k8s-wn2-138244:
+        shiraz-infra-k8s-wn3-138245:
+
+    etcd:
+      hosts:
+        shiraz-infra-k8s-cp1-138240:
+        shiraz-infra-k8s-cp2-138241:
+        shiraz-infra-k8s-cp3-138242:
+
+    k8s_cluster:
+      children:
+        kube_control_plane:
+        kube_node:
+
+    calico_rr:
+      hosts: {}
+
+
+
+# This inventory describe a HA typology with stacked etcd (== same nodes as control plane)
+# and 3 worker nodes
+# See https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html
+# for tips on building your # inventory
+
+# Configure 'ip' variable to bind kubernetes services on a different ip than the default iface
+# We should set etcd_member_name for etcd cluster. The node that are not etcd members do not need to set the value,
+# or can set the empty string value.
+# [kube_control_plane]
+# node1 ansible_host=95.54.0.12  # ip=10.3.0.1 etcd_member_name=etcd1
+# node2 ansible_host=95.54.0.13  # ip=10.3.0.2 etcd_member_name=etcd2
+# node3 ansible_host=95.54.0.14  # ip=10.3.0.3 etcd_member_name=etcd3
+
+# [etcd:children]
+# kube_control_plane
+
+# [kube_node]
+# node4 ansible_host=95.54.0.15  # ip=10.3.0.4
+# node5 ansible_host=95.54.0.16  # ip=10.3.0.5
+# node6 ansible_host=95.54.0.17  # ip=10.3.0.6

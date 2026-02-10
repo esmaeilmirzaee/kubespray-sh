@@ -1,0 +1,69 @@
+kube_version: 1.33.7
+
+# Proxy (uncomment & adjust only if needed)
+http_proxy: "http://192.168.116.21:2780"
+https_proxy: "http://192.168.116.21:2780"
+no_proxy: "localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,::1,github.com,githubusercontent.com,.githubusercontent.com"
+
+kube_network_plugin: cni
+kube_network_plugin_multus: false
+
+kube_service_addresses: 10.233.0.0/18
+kube_pods_subnet: 10.233.64.0/18
+kube_network_node_prefix: 24
+
+kube_apiserver_ip: "{{ kube_service_subnets.split(',') | first | ansible.utils.ipaddr('net') | ansible.utils.ipaddr(1) | ansible.utils.ipaddr('address') }}"
+kube_apiserver_port: 6443 # (https)
+
+kube_proxy_mode: nftables           # ← changed from nftables
+
+dns_mode: coredns               # ← only once
+enable_nodelocaldns: true
+enable_nodelocaldns_secondary: false
+nodelocaldns_ip: 169.254.25.10
+nodelocaldns_health_port: 9254
+nodelocaldns_second_health_port: 9256
+nodelocaldns_bind_metrics_host_ip: false
+nodelocaldns_secondary_skew_seconds: 5
+enable_coredns_k8s_external: false
+coredns_k8s_external_zone: sahand-stg-external.internal
+enable_coredns_k8s_endpoint_pod_names: false
+
+cluster_name: sahand-stg.internal
+
+cilium_enable_hubble: false      # only useful if you switch to cilium later
+cilium_hubble_relay_enabled: false
+cilium_hubble_ui_enabled: false
+
+kubeadm_enable_on_master: true
+download_run_once: false # Cache downloads
+download_localhost: false # Download to control machine
+gcp_project: "" # Leave empty for bare-metal. What is it?
+
+# VIP
+kube_owner: root
+kube_vip_enabled: false
+kube_vip_controlplane_enabled: false
+
+# CSI
+openebs_enabled: false
+openebs_localpv_enabled: false
+openebs_hostpath_enabled: false
+
+container_manager: containerd
+
+# Etcd
+etcd_deployment_type: host
+etcd_data_dir: /var/lib/etcd
+
+# Helm
+helm_enabled: true
+
+ntp_enabled: true
+ntp_manage_config: true
+ntp_servers:
+  - "0.pool.ntp.org iburst"
+  - "1.pool.ntp.org iburst"
+  - "2.pool.ntp.org iburst"
+  - "3.pool.ntp.org iburst"
+
