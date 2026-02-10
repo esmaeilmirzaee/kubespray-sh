@@ -8,7 +8,7 @@ all:
       ansible_host: 192.168.138.240
       access_ip: 192.168.138.240
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
       etcd_member_name: etcd1
 
     shiraz-infra-k8s-cp2-138241:
@@ -16,7 +16,7 @@ all:
       ansible_host: 192.168.138.241
       access_ip: 192.168.138.241
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
       etcd_member_name: etcd2
 
     shiraz-infra-k8s-cp3-138242:
@@ -24,7 +24,7 @@ all:
       ansible_host: 192.168.138.242
       access_ip: 192.168.138.242
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
       etcd_member_name: etcd3
       
     shiraz-infra-k8s-wn1-138243:
@@ -32,21 +32,21 @@ all:
       ansible_host: 192.168.138.243
       access_ip: 192.168.138.243
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
     
     shiraz-infra-k8s-wn2-138244:
       ip: 192.168.138.244
       ansible_host: 192.168.138.244
       access_ip: 192.168.138.244
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
 
     shiraz-infra-k8s-wn3-138245:
       ip: 192.168.138.245
       ansible_host: 192.168.138.245
       access_ip: 192.168.138.245
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
-      ansible_user: ashpaz
+      ansible_user: root
 
   children:
     kube_control_plane:

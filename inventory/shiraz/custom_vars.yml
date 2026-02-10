@@ -26,10 +26,10 @@ nodelocaldns_second_health_port: 9256
 nodelocaldns_bind_metrics_host_ip: false
 nodelocaldns_secondary_skew_seconds: 5
 enable_coredns_k8s_external: false
-coredns_k8s_external_zone: sahand-stg-external.internal
+coredns_k8s_external_zone: shiraz-external.internal
 enable_coredns_k8s_endpoint_pod_names: false
 
-cluster_name: sahand-stg.internal
+cluster_name: shiraz.internal
 
 cilium_enable_hubble: false      # only useful if you switch to cilium later
 cilium_hubble_relay_enabled: false
