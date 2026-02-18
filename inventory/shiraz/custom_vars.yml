@@ -1,9 +1,16 @@
-kube_version: 1.33.7
+kube_version: 1.31.11
+cilium_version: 1.17.6
+
+
+download_run_once: true
+download_localhost: true
+unsafe_show_logs: true
+download_no_log: false
 
 # Proxy (uncomment & adjust only if needed)
 http_proxy: "http://192.168.116.21:2780"
 https_proxy: "http://192.168.116.21:2780"
-no_proxy: "localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,::1,github.com,githubusercontent.com,.githubusercontent.com"
+no_proxy: "localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,::1"
 
 kube_network_plugin: cni
 kube_network_plugin_multus: false
@@ -26,14 +33,14 @@ nodelocaldns_second_health_port: 9256
 nodelocaldns_bind_metrics_host_ip: false
 nodelocaldns_secondary_skew_seconds: 5
 enable_coredns_k8s_external: false
-coredns_k8s_external_zone: shiraz-external.internal
 enable_coredns_k8s_endpoint_pod_names: false
 
-cluster_name: shiraz.internal
+# coredns_k8s_external_zone: shiraz-external.internal
+# cluster_name: shiraz.internal
 
-cilium_enable_hubble: false      # only useful if you switch to cilium later
-cilium_hubble_relay_enabled: false
-cilium_hubble_ui_enabled: false
+# cilium_enable_hubble: false      # only useful if you switch to cilium later
+# cilium_hubble_relay_enabled: false
+# cilium_hubble_ui_enabled: false
 
 kubeadm_enable_on_master: true
 download_run_once: false # Cache downloads
