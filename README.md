@@ -4,6 +4,13 @@ ansible -i inventory/mycluster/hosts2.yml -m ping etcd -e ansible_user=fedora
 ansible-playbook --inventory inventory/sahand-stg/inventory.yml --extra-vars @inventory/sahand-stg/custom_vars.yml --become --become-user root cluster.yml --flush-cache --check
 ```
 
+* Installing `Cilium` using `oci` registry:
+```bash
+helm install cilium oci://quay.io/cilium/charts/cilium --version 1.17.13 --set kubeProxyReplacement=true --set routingMode=native --set autoDirectNodeRoutes=true --set ipv4NativeRoutingCIDR=10.233.64.0/18 -
+-set hubble.enabled=true --set hubble.relay.enabled=true --set hubble.ui.enabled=true --set cluster.name="sahand-stg-inte
+rnal" --namespace kube-system --set bpf.masquerade=true
+```
+
 what is ipam mode? Kubernetes vs Cilium?
 ```bash
 cilium install \

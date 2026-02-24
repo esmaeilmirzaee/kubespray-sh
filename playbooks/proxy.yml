@@ -2,8 +2,8 @@
   hosts: all
   become: yes
   vars:
-    proxy_http:  "http://192.168.116.21:2781"
-    proxy_https: "http://192.168.116.21:2781"
+    proxy_http:  "http://192.168.206.206:2780"
+    proxy_https: "http://192.168.206.206:2780"
     proxy_no:    "localhost,127.0.0.1,::1,10.0.0.0/8"
 
   tasks:

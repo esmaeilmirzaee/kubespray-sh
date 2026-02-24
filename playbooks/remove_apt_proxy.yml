@@ -1,12 +1,13 @@
 - name: Remove proxy
   hosts: all
   become: yes
+  user: root
   tasks:
   - name: Find proxy
     ansible.builtin.find:
       paths: /etc/apt/apt.conf.d/
       patterns: "*"
-      contains: 'Acquire::http[s]?::Proxy\s+"http://192\.168\.116\.73:3456"'
+      contains: 'Acquire::http[s]?::Proxy\s+"http://192\.168\.116\.21:2780"'
       use_regex: true
     register: found_files
 

@@ -1,5 +1,6 @@
 kube_version: 1.31.11
 cilium_version: 1.17.6
+# shiraz_cilium_version: 1.17.13
 
 
 download_run_once: true
@@ -8,8 +9,8 @@ unsafe_show_logs: true
 download_no_log: false
 
 # Proxy (uncomment & adjust only if needed)
-http_proxy: "http://192.168.116.21:2780"
-https_proxy: "http://192.168.116.21:2780"
+http_proxy: "http://192.168.206.206:2780"
+https_proxy: "http://192.168.206.206:2780"
 no_proxy: "localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,::1"
 
 kube_network_plugin: cni
