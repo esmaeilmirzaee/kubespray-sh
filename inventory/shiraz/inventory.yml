@@ -48,6 +48,20 @@ all:
       ansible_ssh_private_key_file: ~/.ssh/id_ed25519
       ansible_user: root
 
+    shiraz-infra-k8s-wn4-138246:
+      ip: 192.168.138.246
+      ansible_host: 192.168.138.246
+      access_ip: 192.168.138.246
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: root
+
+    shiraz-infra-k8s-wn5-138247:
+      ip: 192.168.138.247
+      ansible_host: 192.168.138.247
+      access_ip: 192.168.138.247
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+      ansible_user: root
+
   children:
     kube_control_plane:
       hosts:
@@ -60,6 +74,8 @@ all:
         shiraz-infra-k8s-wn1-138243:
         shiraz-infra-k8s-wn2-138244:
         shiraz-infra-k8s-wn3-138245:
+        shiraz-infra-k8s-wn4-138246:
+        shiraz-infra-k8s-wn5-138247:
 
     etcd:
       hosts:
