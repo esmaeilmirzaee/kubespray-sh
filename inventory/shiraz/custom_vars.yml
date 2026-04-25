@@ -2,10 +2,11 @@ kube_version: 1.31.11
 cilium_version: 1.17.6
 # shiraz_cilium_version: 1.17.13
 
-  #download_run_once: true
-download_localhost: true
+#download_localhost: false # Download to control machine
+download_localhost: false
+download_run_once: false  # Cache downloads
 unsafe_show_logs: true
-download_no_log: false
+download_no_log: true
 
 # Proxy (uncomment & adjust only if needed)
 http_proxy: "http://192.168.116.21:2787"
@@ -43,8 +44,6 @@ enable_coredns_k8s_endpoint_pod_names: false
 # cilium_hubble_ui_enabled: false
 
 kubeadm_enable_on_master: true
-download_run_once: false # Cache downloads
-download_localhost: false # Download to control machine
 gcp_project: "" # Leave empty for bare-metal. What is it?
 
 # VIP
